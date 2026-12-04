@@ -13,43 +13,18 @@ public class EvenOdds {
     }
 
     public static void solve(long k, long n){
-        // long[] numbersArray = new long[n];
-        
-        // // Fill the starting index with odd numbers
-        // int counter=0;
-        // for(int i=1;i<=n;i+=2){
-        //     numbersArray[counter]=i;
-        //     counter++;
-        // }
-        // for(int i=2;i<=n;i+=2){
-        //     numbersArray[counter]=i;
-        //     counter++;
-        // }
+        long oddCount = (n+1)/2;
 
-        // // Works correctly
-        // // for(int numberArra:numbersArray)System.out.println(numberArra);
-
-        // System.out.println(numbersArray[k-1]);
-
-        // Better iterate it directly on the number
-
-        long counter = 0;
-
-
-        for(long i=1;i<=n;i+=2){
-            counter++;            
-            if(counter==k){
-                System.out.println(i);
-                return;
-            }
-        }
-        
-        for(long i=2;i<=n;i+=2){
-            counter++;            
-            if(counter==k){
-                System.out.println(i);
-                return;
-            }
-        }
+        if(k<=oddCount) System.out.println(2*k-1);
+        else System.out.println(2*(k-oddCount));
     }
 }
+
+//  1 3 5 7 9 2 4 6 8 10
+//  1 2 3 4 5 6 7 8 9  0
+
+// oddCount = 11/2 = 5
+// k=3, less than oddCount
+// 2*3-1= 5
+// 2 * (7-5)
+// 4
